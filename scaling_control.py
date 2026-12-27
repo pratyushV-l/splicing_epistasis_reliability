@@ -48,4 +48,4 @@ Qa=pd.qcut(addpred,4,labels=False)
 for k in range(4): run(Qa==k,f'additive prediction quartile {k+1}')
 run(bounded,'summary PSI within 0-100')
 
-import pandas as _p; _p.DataFrame(ROWS).to_csv('out/fas_strata.csv',index=False)
+import pandas as _p; _p.DataFrame(ROWS).to_csv('fas_strata.csv',index=False)

@@ -3,7 +3,7 @@
 import numpy as np, pandas as pd, sys
 from scipy.special import logit
 from scipy.stats import t as tdist
-P='out/1e-2_ALL_WITH_WT.csv.gz'; LINES=['HEK','HeLa','K562','MCF7','HMC3']; REPS=[1,2]
+P=sys.argv[1] if len(sys.argv)>1 else '1e-2_ALL_WITH_WT.csv.gz'; LINES=['HEK','HeLa','K562','MCF7','HMC3']; REPS=[1,2]
 cols=['Reference','wt_reference','snp','seq_type','gene_exon']
 for L in LINES:
     for r in REPS: cols+=[f'{L}_rep{r}_included',f'{L}_rep{r}_excluded']
@@ -48,7 +48,7 @@ for bi in sorted(set(lab)):
     out.append(dict(gap_lo=int(G[s].min()),gap_hi=int(G[s].max()),pairs=int(s.sum()),
         rel_1rep=f[0],rel_2rep=f[1],ceiling=f[2],ceiling_se=se[2],
         sd_true=f[3],sd_noise=f[4]))
-C=pd.DataFrame(out); C.to_csv('out/ceilings.csv',index=False)
+C=pd.DataFrame(out); C.to_csv('ceilings.csv',index=False)
 pd.set_option('display.width',200,'display.float_format',lambda v:f'{v:.3f}')
 print(f'full COMPASS table, depth>=10 all ten replicates: {us.sum()} pairs, {NG} exon groups\n')
 print(C.to_string(index=False))

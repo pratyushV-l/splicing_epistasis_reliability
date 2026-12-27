@@ -47,7 +47,7 @@ for nm in ['single','double','interaction']:
     rows.append(dict(assay='FAS exon 6',term=nm,pairs=len(q),positions=NP,
                      r_within=f[0],r_between=f[1],pct_lost=f[2],se=se[2],
                      rho_true=1-f[2]/100,p=p))
-pd.DataFrame(rows).to_csv('out/fas_cross_context.csv',index=False)
+pd.DataFrame(rows).to_csv('fas_cross_context.csv',index=False)
 # single-replicate reliability comparison against COMPASS
 print(f'\nsingle-replicate reliability of each term (within-condition, FAS):')
 for nm in ['single','double','interaction']:

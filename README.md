@@ -27,8 +27,22 @@ jackknives: exon groups for COMPASS, mutated positions for FAS.
 | `vc.py`, `vc2.py` | Supporting: pair x cell-line variance decomposition |
 | `figure_reliability.py` | Earlier four-panel exploratory figure, superseded by `paper_figures.py` |
 
-Usage: `python cross_context.py <path to 1e-2_ALL_WITH_WT.csv.gz> <min depth>`.
-Run `ceilings.py` before `paper_figures.py`.
+## Running it
+
+Put the two data files (see above) in the same directory as the scripts and run from there.
+Every script reads and writes in the working directory.
+
+```
+python cross_context.py    1e-2_ALL_WITH_WT.csv.gz 10
+python ceilings.py         1e-2_ALL_WITH_WT.csv.gz
+python fas_crosscontext.py GSE111316_Processed_Data_File_02.xlsx
+python scaling_control.py
+python ratio.py            1e-2_ALL_WITH_WT.csv.gz
+python paper_figures.py
+```
+
+`paper_figures.py` needs `ceilings.py`, `scaling_control.py` and `ratio.py` to have run first.
+Requires numpy, scipy, pandas and matplotlib.
 
 ## Headline result
 

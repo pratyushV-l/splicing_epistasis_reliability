@@ -2,7 +2,7 @@ import numpy as np, pandas as pd, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 plt.rcParams.update({'pdf.fonttype':42,'font.size':9,'axes.spines.top':False,'axes.spines.right':False})
 TEAL,ORANGE,BLUE,INK,MUTE,GREY='#018a7f','#b2451b','#2d5fae','#142f49','#435369','#9aa3ab'
-C=pd.read_csv('out/ceilings.csv'); S=pd.read_csv('out/fas_strata.csv'); R=pd.read_csv('out/ratio_two_assays.csv')
+C=pd.read_csv('ceilings.csv'); S=pd.read_csv('fas_strata.csv'); R=pd.read_csv('ratio_two_assays.csv')
 
 # ---------------- Figure 1 ----------------
 f=plt.figure(figsize=(7.5,3.2))
@@ -28,7 +28,7 @@ b.set(xscale='log',xticks=[10,20,40,80,160],xticklabels=[10,20,40,80,160],
 b.set_title('B',loc='left',weight='bold'); b.grid(axis='y',alpha=.18)
 f.text(.085,.030,'Fig 1. (A) The interaction term is the worst-measured quantity in both assays. '
        '(B) The ceiling it imposes in COMPASS falls with spacing.',fontsize=7.5,color=MUTE)
-f.savefig('out/figure1.pdf'); f.savefig('out/figure1.png',dpi=150)
+f.savefig('figure1.pdf'); f.savefig('figure1.png',dpi=150)
 
 # ---------------- Figure 2 ----------------
 g=plt.figure(figsize=(7.8,3.6))
@@ -63,5 +63,5 @@ g.text(.045,.085,'Fig 2. (A) Interactions lose about three times more signal tha
        fontsize=7.5,color=MUTE)
 g.text(.045,.030,'in both assays. (B) In FAS that ratio is not stable across strata, and reverses in one.',
        fontsize=7.5,color=MUTE)
-g.savefig('out/figure2.pdf'); g.savefig('out/figure2.png',dpi=150)
+g.savefig('figure2.pdf'); g.savefig('figure2.png',dpi=150)
 print('wrote figure1 and figure2')

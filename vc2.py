@@ -54,7 +54,7 @@ f=lambda mk: decomp(gam,sub_loc&mk)[0]-decomp(gam,sub_def&mk)[0]
 v=f(np.ones(len(gi),bool)); jk=np.array([f(gi!=i) for i in range(NG)]); se=jk.std()*np.sqrt(NG-1)
 print(f'\ncontrast  both exonic  minus  spans exon : {v:+.1f} pp  SE {se:.1f}  '
       f'p={2*tdist.sf(abs(v/se),NG-1):.3g}')
-R.to_csv('out/variance_components.csv',index=False)
+R.to_csv('variance_components.csv',index=False)
 
 # Is line-specific epistasis just downstream of line-specific main effects?
 # Use replicate 0 for one term and replicate 1 for the other so their noise is independent.

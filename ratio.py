@@ -1,6 +1,6 @@
 # The invariant: how much more of its reproducible signal does the interaction term
 # lose when crossing context, relative to a main effect? Tested in two assays.
-import numpy as np, pandas as pd, itertools
+import numpy as np, pandas as pd, itertools, sys
 from scipy.stats import t as tdist
 from scipy.special import logit
 
@@ -30,7 +30,7 @@ se=jk.std(0)*np.sqrt(len(POS)-1); cr=tdist.ppf(.975,len(POS)-1)
 out.append(('FAS exon 6','SF3B1 knockdown',len(q),len(POS),f,se,cr))
 
 # ---------- COMPASS: context = 5 cell lines, 2 reps per line ----------
-P='out/1e-2_ALL_WITH_WT.csv.gz'
+P=sys.argv[1] if len(sys.argv)>1 else '1e-2_ALL_WITH_WT.csv.gz'
 LINES=['HEK','HeLa','K562','MCF7','HMC3']; REPS=[1,2]
 cols=['Reference','wt_reference','snp','seq_type','gene_exon']
 for Ln in LINES:
@@ -78,6 +78,6 @@ for nm,ctx,n,u,f,se,cr in out:
         inter_pct=f[1],inter_se=se[1],ratio=f[2],ratio_se=se[2],
         ratio_lo=f[2]-cr*se[2],ratio_hi=f[2]+cr*se[2],
         p_ratio_gt1=tdist.sf((f[2]-1)/se[2],u-1)))
-R=pd.DataFrame(rec); R.to_csv('out/ratio_two_assays.csv',index=False)
+R=pd.DataFrame(rec); R.to_csv('ratio_two_assays.csv',index=False)
 print('\none-sided p that the ratio exceeds 1:')
 for _,x in R.iterrows(): print(f'  {x.assay:12s} {x.p_ratio_gt1:.3g}')
